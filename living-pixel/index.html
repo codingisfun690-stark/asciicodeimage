@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>LIVING PIXEL — ASCII Portrait Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="upload-shell" id="uploadShell" aria-label="Portrait upload">
+      <header class="brand">
+        <p class="brand-name">LIVING PIXEL</p>
+        <p class="brand-tagline">YOUR FACE. REIMAGINED IN ASCII.</p>
+      </header>
+
+      <div class="upload-content">
+        <p class="intro">Turn a photograph into a living portrait made entirely of characters.</p>
+
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0"
+             aria-describedby="fileHint privacyNote" aria-label="Choose or drop a portrait image">
+          <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+          <div class="empty-upload" id="emptyUpload">
+            <span class="drop-title">DROP YOUR PORTRAIT HERE</span>
+            <span class="drop-divider">OR</span>
+            <button class="choose-label" id="chooseImageButton" type="button">CHOOSE AN IMAGE</button>
+            <span class="format-list">JPG · JPEG · PNG · WEBP</span>
+          </div>
+          <div class="preview-wrap" id="previewWrap" hidden>
+            <img id="imagePreview" alt="Selected portrait preview">
+            <button class="replace-button" id="replaceButton" type="button">Choose another</button>
+          </div>
+        </div>
+
+        <p class="privacy-note" id="privacyNote">Your image is processed locally. Nothing is uploaded.</p>
+        <button class="create-button" id="createButton" type="button" disabled>CREATE PORTRAIT</button>
+        <p class="error-message" id="errorMessage" role="alert" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <section class="artwork-shell" id="artworkShell" aria-label="Living ASCII portrait" hidden>
+      <canvas id="portraitCanvas" aria-label="Animated ASCII portrait"></canvas>
+
+      <div class="status-line" id="statusLine" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">GENERATING PORTRAIT</span>
+      </div>
+
+      <div class="art-controls" id="artControls" aria-label="Portrait controls">
+        <button type="button" id="uploadAnotherButton">Upload another</button>
+        <button type="button" id="regenerateButton">Regenerate</button>
+        <button type="button" id="replayIntroButton">Replay intro</button>
+        <button type="button" id="downloadStillButton">Download still</button>
+        <button type="button" id="downloadAnimatedButton" disabled
+                title="Available after the cinematic introduction">Download portrait video</button>
+        <button type="button" id="downloadIntroButton">Download full intro</button>
+        <button type="button" id="colorModeButton" aria-pressed="false">Mode: color</button>
+        <button type="button" id="animationToggleButton" aria-pressed="true">Pause motion</button>
+        <button type="button" id="resetCameraButton">Reset camera</button>
+      </div>
+
+      <p class="face-note" id="faceNote" hidden>
+        Face landmarks were not detected. Your color ASCII portrait still works with centered framing.
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
